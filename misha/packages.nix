@@ -58,9 +58,10 @@ in
     bc
     dialog
     libnotify
-    faugus-launcher
+    #faugus-launcher
     prismlauncher
-    ryubing
+    #ryubing
+    eden
     ungoogled-chromium
     lutris-free
     tor-browser

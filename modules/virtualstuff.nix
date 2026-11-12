@@ -3,8 +3,8 @@
 {
   virtualisation.libvirtd.enable = true;
     # vmware
-  virtualisation.vmware.host.enable = true;
-  boot.kernelParams = [ "transparent_hugepage=never" ];
+#   virtualisation.vmware.host.enable = true;
+#   boot.kernelParams = [ "transparent_hugepage=never" ];
   
     #virtualbox
   virtualisation.virtualbox.host.enable = true;

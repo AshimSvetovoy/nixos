@@ -4,10 +4,10 @@
 
   inputs = {
     # Use the unstable branch or a specific stable release
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     copyparty.url = "github:9001/copyparty";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -33,13 +33,13 @@
           inputs.copyparty.nixosModules.default
           ./modules/services/copyparty.nix
           ./modules/services/firewall.nix
-          ./modules/services/avahi.nix
+          #./modules/services/avahi.nix
           #./modules/services/pinteresttgbot.nix
           #./modules/services/clash-verge.nix
           #./modules/services/code-server.nix
 
           # desktop 
-          ./modules/desktop/awesomewm.nix
+          ./modules/desktop/sway.nix
 
         home-manager.nixosModules.home-manager
         {home-manager.useGlobalPkgs = true;
