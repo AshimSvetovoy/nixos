@@ -1,13 +1,19 @@
 # home.nix
-{ config, pkgs, ... }:
+{ config, pkgs, inputs, ... }:
 
 {
     imports = [
     ./packages.nix
+    inputs.zen-browser.homeModules.beta # beta, twilight, or twilight-official
   ];
   home.username = "misha";
   home.homeDirectory = "/home/misha";
-  home.stateVersion = "26.05";
+  home.stateVersion = "27.05";
+
+  programs.zen-browser = {
+    enable = true;
+    setAsDefaultBrowser = true;
+  };
 
   programs.obs-studio = {
     enable = true;
@@ -21,24 +27,41 @@
     ];
   };
   
+  programs.git.enable = true;
   programs.yazi.enable = true;
   
-  programs.bash = {
-    enable = true;
-    bashrcExtra = ''
-      alias q='exit'
-      alias rebuild='sudo nixos-rebuild switch --flake /home/misha/nixos#nixos'
-      alias rebuild-boot='sudo nixos-rebuild boot --flake /home/misha/nixos#nixos'
-      alias n='nvim'
-      alias warpup='sudo awg-quick up warp'
-      alias warpdown='sudo awg-quick down warp'
-      alias pg='ping google.com'
+  # programs.bash = {
+  #   enable = true;
+  #   bashrcExtra = "
+  #     alias q='exit'
+  #     alias rebuild='sudo nixos-rebuild switch --flake /home/misha/nixos#nixos'
+  #     alias rebuild-boot='sudo nixos-rebuild boot --flake /home/misha/nixos#nixos'
+  #     alias n='nvim'
+  #     alias warpup='sudo awg-quick up warp'
+  #     alias warpdown='sudo awg-quick down warp'
+  #     alias pg='ping google.com'";
+  # };
+  programs.zsh = {
+  enable = true;
 
-      nr() {
-        nix run "nixpkgs#$1" -- "''${@:2}"
-      }
-    '';
+  shellAliases = {
+    q="exit";
+    rebuild="sudo nixos-rebuild switch --flake /home/misha/nixos#nixos";
+    rebuild-boot="sudo nixos-rebuild boot --flake /home/misha/nixos#nixos";
+    warpup="sudo awg-quick up warp";
+    warpdown="sudo awg-quick down warp";
+    pg="ping google.com";
   };
+
+  oh-my-zsh = {
+    enable = true;
+    plugins = [
+      "git"
+      "zsh-autosuggestions"
+    ];
+    theme = "robbyrussell";
+  };
+};
 
 #    home.pointerCursor = {
 #     x11.enable = true;

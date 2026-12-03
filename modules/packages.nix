@@ -9,12 +9,12 @@
     git
     home-manager
  ];
- 
-  programs.firefox.enable = true;
-  
+
   nixpkgs.config.allowUnfree = true;
 
   fonts.fontDir.enable = true;
+
+  programs.zsh.enable = true;
 
 
 

@@ -10,9 +10,11 @@
     xfce.enable = true;
   }; };
 environment.systemPackages = with pkgs; [
-    xfce.xfce4-xkb-plugin
-    xfce.xfce4-whiskermenu-plugin
-    xfce.xfce4-systemload-plugin
+    xfce4-xkb-plugin
+    xfce4-whiskermenu-plugin
+    xfce4-systemload-plugin
+    dracula-theme
+    papirus-icon-theme
 ];
 
 }

@@ -10,6 +10,11 @@
       url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    zen-browser = {
+      url = "github:0xc000022070/zen-browser-flake";
+      inputs.nixpkgs.follows = "nixpkgs";
+      inputs.home-manager.follows = "home-manager";
+    };
   };
 
   outputs = { self, nixpkgs, copyparty, home-manager, ... }@inputs: {
@@ -42,9 +47,12 @@
           ./modules/desktop/sway.nix
 
         home-manager.nixosModules.home-manager
-        {home-manager.useGlobalPkgs = true;
-         home-manager.useUserPackages = true;
-         home-manager.users.misha = import ./misha/home.nix;}
+          {
+            home-manager.useGlobalPkgs = true;
+            home-manager.useUserPackages = true;
+            home-manager.extraSpecialArgs = { inherit inputs; };
+            home-manager.users.misha = import ./misha/home.nix;
+          }
         ];
       };
     };

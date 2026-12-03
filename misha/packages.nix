@@ -62,12 +62,12 @@ in
     prismlauncher
     #ryubing
     eden
-    ungoogled-chromium
     lutris-free
     tor-browser
-    mousepad
     #emacs-gtk
     kate-with-konsole
+    unzip
+    librewolf
   ];
 
 }

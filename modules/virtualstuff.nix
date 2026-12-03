@@ -7,6 +7,6 @@
 #   boot.kernelParams = [ "transparent_hugepage=never" ];
   
     #virtualbox
-  virtualisation.virtualbox.host.enable = true;
-  users.extraGroups.vboxusers.members = [ "misha" ];
+#   virtualisation.virtualbox.host.enable = true;
+#   users.extraGroups.vboxusers.members = [ "misha" ];
 }

@@ -42,9 +42,7 @@
     isNormalUser = true;
     description = "misha";
     extraGroups = [ "networkmanager" "wheel" "libvirtd"];
-    packages = with pkgs; [
-    #  thunderbird
-    ];
+    shell = pkgs.zsh;
   };
   fonts.fontconfig.enable = true;
 
@@ -59,5 +57,5 @@
     ];
   };
   home-manager.backupFileExtension = "backup";
-  system.stateVersion = "26.05";
+  system.stateVersion = "27.05";
 }
