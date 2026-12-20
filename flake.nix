@@ -15,6 +15,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.home-manager.follows = "home-manager";
     };
+    inputs.win4wine-nixos.url = "path:/home/misha/win4wine-nixos";
   };
 
   outputs = { self, nixpkgs, copyparty, home-manager, ... }@inputs: {
@@ -44,9 +45,10 @@
           #./modules/services/code-server.nix
 
           # desktop 
-          ./modules/desktop/sway.nix
+          #./modules/desktop/sway-and-i3wm.nix
+          inputs.win4wine-nixos.nixosModules.default
 
-        home-manager.nixosModules.home-manager
+          home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;
             home-manager.useUserPackages = true;

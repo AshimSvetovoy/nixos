@@ -19,7 +19,7 @@
   services.tumbler.enable = true;
   services.gvfs.enable = true;
   environment.systemPackages = with pkgs; [
-    nemo
+    thunar
     engrampa
     alacritty
     picom
@@ -29,9 +29,7 @@
     xdg-desktop-portal 
     xdg-desktop-portal-gtk
     feh
-    gxkb
     xclip
-    pa_applet
     ristretto
 	dracula-theme
   ];

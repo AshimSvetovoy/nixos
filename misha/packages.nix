@@ -44,7 +44,6 @@ in
     blender
     gimp
     remmina
-    vscode
     ripgrep
     tree
     kdePackages.kdeconnect-kde
